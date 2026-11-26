@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+ENV/
+
+# Secretos
+.env
+!.env.example
+
+# Datos generados por el backend (base vectorial, PDFs guardados, modelo local)
+backend/data/
+backend/storage/
+backend/models/
+
+# Builds
+build/
+dist/

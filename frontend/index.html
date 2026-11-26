@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administrador RAG Ambiental</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Administrador RAG Ambiental</h1>
+            <p class="subtitle">Carga y vectorización local de documentos PDF</p>
+        </div>
+        <div id="healthBadge" class="badge badge--muted" title="Estado del backend">Comprobando…</div>
+    </header>
+
+    <main class="layout">
+        <!-- Carga -->
+        <section class="card">
+            <h2>Cargar documentos</h2>
+
+            <label id="dropzone" class="dropzone" for="fileInput">
+                <input id="fileInput" type="file" accept="application/pdf,.pdf" multiple hidden>
+                <strong>Arrastra uno o varios PDF aquí</strong>
+                <span>o haz clic para seleccionarlos</span>
+            </label>
+
+            <ul id="selectedList" class="file-list"></ul>
+
+            <div class="actions">
+                <button id="clearBtn" class="btn btn--ghost" type="button" disabled>Limpiar</button>
+                <button id="uploadBtn" class="btn btn--primary" type="button" disabled>Vectorizar</button>
+            </div>
+
+            <p id="uploadStatus" class="status" role="status" aria-live="polite"></p>
+
+            <div id="uploadResults" class="results"></div>
+
+            <details id="rawJson" class="raw" hidden>
+                <summary>JSON de la respuesta</summary>
+                <pre id="rawJsonPre"></pre>
+            </details>
+        </section>
+
+        <!-- Búsqueda semántica -->
+        <section class="card">
+            <h2>Búsqueda semántica</h2>
+            <form id="searchForm" class="search-form">
+                <textarea id="searchInput" rows="2" maxlength="1000" required
+                    placeholder="Escribe una pregunta, p. ej. ¿Por qué el zorro rojo tiene esos colores?"></textarea>
+                <div class="search-form__controls">
+                    <label class="field">
+                        Resultados
+                        <select id="searchK">
+                            <option value="3">3</option>
+                            <option value="5" selected>5</option>
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                        </select>
+                    </label>
+                    <label class="check">
+                        <input id="searchVectors" type="checkbox">
+                        Incluir vectores
+                    </label>
+                    <button id="searchBtn" class="btn btn--primary" type="submit">Buscar</button>
+                </div>
+            </form>
+            <p id="searchStatus" class="status" role="status" aria-live="polite"></p>
+            <div id="queryVector"></div>
+            <ol id="searchResults" class="hits"></ol>
+        </section>
+
+        <!-- Documentos -->
+        <section class="card">
+            <div class="card__head">
+                <h2>Documentos vectorizados</h2>
+                <button id="refreshBtn" class="btn btn--ghost" type="button">Actualizar</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Documento</th>
+                            <th>Versión</th>
+                            <th>Páginas</th>
+                            <th>Fragmentos</th>
+                            <th>Dimensiones</th>
+                            <th>Tamaño</th>
+                            <th>Fecha</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="docsBody"></tbody>
+                </table>
+            </div>
+            <p id="docsEmpty" class="empty" hidden>Aún no hay documentos vectorizados.</p>
+        </section>
+
+        <!-- Fragmentos -->
+        <section id="chunksCard" class="card" hidden>
+            <div class="card__head">
+                <h2 id="chunksTitle">Fragmentos</h2>
+                <button id="closeChunksBtn" class="btn btn--ghost" type="button">Cerrar</button>
+            </div>
+            <ol id="chunksList" class="chunks"></ol>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
